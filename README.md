@@ -50,5 +50,16 @@ This project processes and analyzes the **US Accidents (2016–2023)** dataset u
 * **Null Handling:** Kept weather-missing rows by imputing averages instead of dropping large portions of the dataset.
 * **Duplicates Removed:** Before: `[INSERT COUNT]` | After: `[INSERT COUNT]` | Removed: `[INSERT COUNT]`
 
-## Challenges Faced & Solutions
-* **Large CSV Upload:** Uploading the ~3.
+## Challenges and Solutions
+* **Large CSV upload failure:** Direct browser upload of the ~3 GB CSV failed, so the dataset was compressed into a `.zip` archive, uploaded to the Databricks Unity Catalog Volume, and extracted using Python's `zipfile` module.
+* **Nested extraction path:** Extracting into a folder named `US_Accidents_March23.csv` created a double path (`.../US_Accidents_March23.csv/US_Accidents_March23.csv`). This was resolved by verifying the exact path with `dbutils.fs.ls()`.
+* **Special characters in column names:** Columns with `()` and `%` were renamed to clean underscore formats before saving to Parquet to ensure SQL and Parquet compatibility.
+* **Missing values:** Applied targeted row drops, `"Unknown"` categorical filling, and column-average imputation based on column types.
+
+## Conclusion
+The US Accidents (2016–2023) dataset was successfully processed using PySpark in Databricks. Data exploration, cleaning, transformations, quality checks, and Parquet storage were performed end to end. This project demonstrates how Apache Spark can be used to prepare large-scale real-world datasets for downstream analysis.
+
+## Repository Contents
+* Assesment_final(1).ipynb` – Complete PySpark notebook (Tasks 1–12).
+* README.md – Project documentation.
+* parquet_output.png – Screenshot of Parquet output verification in Databricks.
